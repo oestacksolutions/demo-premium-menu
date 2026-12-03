@@ -1,3 +1,4 @@
+import { useCarrito } from '../carrito/useCarrito'
 import { useIdioma } from '../i18n/useIdioma'
 import { useTextoTraducido } from '../i18n/useTextoTraducido'
 import { idCategoria } from '../lib/formato'
@@ -6,13 +7,36 @@ import { useAparecer } from '../lib/useAparecer'
 import Precio from './Precio'
 import TarjetaProducto from './TarjetaProducto'
 
-function AdicionalItem({ adicional }) {
+function AdicionalItem({ categoriaId, adicional }) {
   const nombre = useTextoTraducido(adicional.nombre)
+  const { agregarItem } = useCarrito()
+  const clave = `adicional:${categoriaId}:${adicional.nombre}`
+
   return (
     <li className="adicional">
-      {nombre}
-      <span className="solo-lectores">, </span>{' '}
-      <span className="adicional__precio"><Precio valor={adicional.precio} mas /></span>
+      <span>{nombre}</span>
+      <span className="solo-lectores">, </span>
+      <span className="adicional__precio">
+        <Precio valor={adicional.precio} mas />
+      </span>
+      {adicional.precio !== null && (
+        <button
+          type="button"
+          className="adicional__sumar"
+          aria-label={`Sumar ${nombre}`}
+          onClick={() =>
+            agregarItem({
+              clave,
+              productoId: clave,
+              nombre: adicional.nombre,
+              variante: '',
+              precio: adicional.precio,
+            })
+          }
+        >
+          +
+        </button>
+      )}
     </li>
   )
 }
@@ -35,7 +59,7 @@ export default function SeccionCategoria({ categoria, imagenesPrioritarias = 0 }
           <p className="adicionales__rotulo">{t('podesSumar')}</p>
           <ul className="adicionales__lista" role="list">
             {adicionales.map((adicional, indice) => (
-              <AdicionalItem key={`${indice}-${adicional.nombre}`} adicional={adicional} />
+              <AdicionalItem key={`${indice}-${adicional.nombre}`} categoriaId={categoria.id} adicional={adicional} />
             ))}
           </ul>
         </div>

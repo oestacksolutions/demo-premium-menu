@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import ProveedorCarrito from '../carrito/ProveedorCarrito'
 import { useIdioma } from '../i18n/useIdioma'
 import { etiquetasDelLocal, filtrarCategorias, hayFiltros, ID_CAMPO_BUSQUEDA } from '../lib/filtros'
 import { idCategoria } from '../lib/formato'
@@ -7,7 +8,9 @@ import { useFiltros } from '../lib/useFiltros'
 import { useTema } from '../lib/useTema'
 import { datosDeVisita, hayDatosDeVisita, ID_VISITANOS } from '../lib/visita'
 import Busqueda from './Busqueda'
+import CarritoFlotante from './CarritoFlotante'
 import Destacados from './Destacados'
+import ModalCarrito from './ModalCarrito'
 import NavCategorias from './NavCategorias'
 import Pie from './Pie'
 import Portada from './Portada'
@@ -40,7 +43,7 @@ export default function Carta({ local }) {
   }
 
   return (
-    <>
+    <ProveedorCarrito slug={local.slug}>
       <Portada local={local} horarios={horarios} destino={destino} />
       <NavCategorias items={items} mantener={todas.length > 1} />
       <main>
@@ -71,6 +74,8 @@ export default function Carta({ local }) {
         </div>
       </main>
       <Pie />
-    </>
+      <CarritoFlotante />
+      <ModalCarrito local={local} enlaceVisita={visita.whatsapp} />
+    </ProveedorCarrito>
   )
 }
